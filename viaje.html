@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Viaje Milán & Bérgamo 17-23 Jun 2026</title>
+<style>
+:root {
+  --bg: #f2f2f7;
+  --card: #ffffff;
+  --text: #1c1c1e;
+  --muted: #8e8e93;
+  --blue: #007AFF;
+  --green: #34C759;
+  --orange: #FF9500;
+  --purple: #5856D6;
+  --red: #FF3B30;
+  --pink: #AF52DE;
+  --yellow: #FFCC00;
+  --teal: #5AC8FA;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  padding-bottom: 80px;
+}
+.header {
+  background: linear-gradient(135deg, #007AFF 0%, #5856D6 100%);
+  color: white;
+  padding: 28px 16px 20px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+.header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.header p { font-size: 14px; opacity: 0.9; }
+
+.nav-tabs {
+  display: flex;
+  overflow-x: auto;
+  gap: 8px;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 72px;
+  z-index: 99;
+  border-bottom: 1px solid #e5e5ea;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+.nav-tab {
+  flex: 0 0 auto;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: #e5e5ea;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.nav-tab.active { background: var(--blue); color: white; }
+
+.container { padding: 12px; max-width: 640px; margin: 0 auto; }
+
+.section { display: none; }
+.section.active { display: block; }
+
+.day-card {
+  background: var(--card);
+  border-radius: 16px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.day-header {
+  padding: 16px;
+  cursor: pointer;
+  border-bottom: 1px solid #f2f2f7;
+  -webkit-tap-highlight-color: transparent;
+}
+.day-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+.day-meta { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.weather-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #fff3cd;
+  color: #856404;
+}
+.weather-badge.hot { background: #f8d7da; color: #721c24; }
+.weather-badge.rain { background: #d1ecf1; color: #0c5460; }
+.weather-badge.cloud { background: #e2e3e5; color: #383d41; }
+.temp { font-size: 13px; color: var(--muted); }
+.toggle-icon { float: right; font-size: 18px; transition: transform 0.3s; margin-top: -30px; }
+.day-header.open .toggle-icon { transform: rotate(180deg); }
+
+.day-body { padding: 0; display: none; }
+.day-body.open { display: block; padding: 12px; }
+
+.alert-box {
+  background: #fff3cd;
+  border-left: 4px solid var(--orange);
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+.alert-box.hot { background: #f8d7da; border-left-color: var(--red); }
+.alert-box.rain { background: #d1ecf1; border-left-color: var(--teal); }
+.alert-box strong { display: block; margin-bottom: 4px; font-size: 15px; }
+
+.stop {
+  background: #fafafa;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+  border-left: 5px solid var(--blue);
+  position: relative;
+}
+.stop.walk { border-left-color: var(--green); }
+.stop.metro { border-left-color: var(--orange); }
+.stop.train { border-left-color: var(--purple); }
+.stop.bus { border-left-color: var(--red); }
+.stop.tram { border-left-color: var(--pink); }
+.stop.ferry { border-left-color: var(--teal); }
+
+.transport-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.badge-walk { background: var(--green); }
+.badge-metro { background: var(--orange); }
+.badge-train { background: var(--purple); }
+.badge-bus { background: var(--red); }
+.badge-tram { background: var(--pink); }
+.badge-ferry { background: var(--teal); }
+
+.stop-name { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+.stop-detail { font-size: 14px; color: #3a3a3c; margin-bottom: 6px; }
+.stop-note { font-size: 13px; color: var(--muted); font-style: italic; margin-bottom: 10px; }
+
+.curiosity {
+  background: #e7f3ff;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: #004085;
+  border-left: 3px solid var(--blue);
+}
+.curiosity::before { content: "💡 "; font-weight: 700; }
+
+.maps-btn {
+  display: block;
+  width: 100%;
+  background: var(--blue);
+  color: white;
+  text-align: center;
+  padding: 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  margin-top: 8px;
+  -webkit-tap-highlight-color: transparent;
+}
+.maps-btn:active { background: #0051D5; }
+.maps-btn.green { background: var(--green); }
+.maps-btn.green:active { background: #248a3d; }
+
+.route-btn {
+  display: block;
+  width: 100%;
+  background: linear-gradient(135deg, var(--green), #248a3d);
+  color: white;
+  text-align: center;
+  padding: 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 16px;
+  margin: 14px 0 4px;
+  box-shadow: 0 2px 8px rgba(52,199,89,0.3);
+}
+
+.alt-box {
+  background: #f8f9fa;
+  border: 1px dashed #adb5bd;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #495057;
+}
+.alt-box strong { color: var(--red); }
+
+.saved-card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+.saved-info h3 { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+.saved-info p { font-size: 13px; color: var(--muted); }
+.saved-btn {
+  background: var(--blue);
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.apps-box {
+  background: #1c1c1e;
+  color: white;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 20px 0;
+}
+.apps-box h3 { font-size: 18px; margin-bottom: 14px; }
+.app-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #333;
+}
+.app-item:last-child { border-bottom: none; }
+.app-name { font-weight: 700; }
+.app-need { font-size: 13px; color: var(--green); }
+
+.checklist {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.checklist h3 { font-size: 18px; margin-bottom: 14px; }
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 15px;
+  border-bottom: 1px solid #f2f2f7;
+}
+.check-item input { width: 20px; height: 20px; accent-color: var(--blue); }
+
+.footer {
+  text-align: center;
+  padding: 24px 16px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+h2.section-title {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 28px 12px 14px;
+  color: var(--text);
+}
+
+.tip-box {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 16px;
+  margin: 14px 0;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.tip-box h4 { font-size: 16px; margin-bottom: 8px; color: var(--blue); }
+.tip-box p { font-size: 14px; color: #3a3a3c; margin-bottom: 6px; }
+
+.weather-update {
+  background: #e8f5e9;
+  border-left: 4px solid var(--green);
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  color: #1b5e20;
+}
+.weather-update strong { display: block; margin-bottom: 4px; font-size: 15px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🗺️ Milán & Bérgamo</h1>
+  <p>17-23 Junio 2026 • Todo en tu bolsillo</p>
+</div>
+
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="showSection('itinerario', this)">📅 Itinerario</button>
+  <button class="nav-tab" onclick="showSection('favoritos', this)">⭐ Favoritos</button>
+  <button class="nav-tab" onclick="showSection('restaurantes', this)">🍽️ Dónde comer</button>
+  <button class="nav-tab" onclick="showSection('checklist', this)">✅ Preparativos</button>
+  <button class="nav-tab" onclick="showSection('apps', this)">📱 Apps</button>
+</div>
+
+<div class="container">
+
+<!-- ==================== ITINERARIO ==================== -->
+<div id="itinerario" class="section active">
+
+<!-- DÍA 1 -->
+<div class="day-card">
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-title">🛬 Día 1: Llegada</div>
+    <div class="day-meta">
+      <span class="weather-badge hot">☀️ 32°C / 18°C</span>
+      <span class="temp">Mié 17 jun • Soleado</span>
+    </div>
+    <div class="toggle-icon">▼</div>
+  </div>
+  <div class="day-body">
+    <div class="weather-update">
+      <strong>🌡️ Previsión actualizada (16 jun)</strong>
+      Soleado, sin lluvia. Calor moderado. Viento 10 km/h. Lleva agua.
+    </div>
+    <div class="alert-box hot">
+      <strong>🔥 Calor en llegada</strong>
+      Llevad agua. El bus del aeropuerto tiene aire acondicionado. Si el bus está lleno, el Malpensa Express (tren) es más fresco y rápido.
+    </div>
+
+    <div class="stop bus">
+      <span class="transport-badge badge-bus">🚌 Bus/Tren</span>
+      <div class="stop-name">Aeropuerto Malpensa → Estación Central</div>
+      <div class="stop-detail">Bus Airport Express (Terravision) o Malpensa Express (tren)</div>
+      <div class="stop-note">~50 min • Billete: €10-13 en máquinas o app Trenord</div>
+      <div class="curiosity">El Malpensa Express es el tren oficial y suele ser más puntual que el bus. Sale cada 30 min de la T1 y T2.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Stazione+Centrale+Milano" class="maps-btn">📍 Estación Central</a>
+    </div>
+
+    <div class="stop metro">
+      <span class="transport-badge badge-metro">🚇 Metro M3</span>
+      <div class="stop-name">Central → Porta Genova</div>
+      <div class="stop-detail">Línea M3 (amarilla) dirección San Donato</div>
+      <div class="stop-note">6 paradas • ~12 min • Billete: €2,20 (90 min)</div>
+      <div class="curiosity">La M3 es la línea más moderna de Milán. Porta Genova es la puerta de los Navigli.</div>
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Porta Genova → Apartamento Navigli</div>
+      <div class="stop-detail">~8 min por los canales</div>
+      <div class="curiosity">Los Navigli fueron diseñados por Leonardo da Vinci en 1482 para unir Milán con el lago Como y el mar.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Via+Cicco+Simonetta+19+20123+Milano" class="maps-btn">📍 Apartamento</a>
+    </div>
+
+    <a href="https://www.google.com/maps/dir/Milano+Malpensa+Airport,+21010+Ferno+VA,+Italia/Piazza+Luigi+di+Savoia,+20124+Milano+MI,+Italia/Via+Cicco+Simonetta,+19,+20123+Milano+MI,+Italia" class="route-btn">▶ Ruta completa Día 1</a>
+  </div>
+</div>
+
+<!-- DÍA 2 -->
+<div class="day-card">
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-title">🏛️ Día 2: Milán Centro</div>
+    <div class="day-meta">
+      <span class="weather-badge hot">☀️ 34°C / 20°C</span>
+      <span class="temp">Jue 18 jun • Soleado</span>
+    </div>
+    <div class="toggle-icon">▼</div>
+  </div>
+  <div class="day-body">
+    <div class="weather-update">
+      <strong>🌡️ Previsión actualizada (16 jun)</strong>
+      Soleado, sin lluvia. Calor intenso. Viento 10 km/h. Día más caluroso junto con el 19-21.
+    </div>
+    <div class="alert-box hot">
+      <strong>🔥 CALOR INTENSO (34°C)</strong>
+      <b>Plan modificado:</b> Parco Sempione y exteriores por la MAÑANA. Refugio en interiores (museos, Galleria, Duomo) entre 12:00-17:00. Aperitivo en Navigli por la frescura de los canales.
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Desayuno en Navigli</div>
+      <div class="stop-detail">Bar del barrio cerca del apartamento</div>
+      <div class="curiosity">En Milán el desayuno típico es un cappuccino + brioche (cornetto). Nunca pidas cappuccino después de las 11:00, es "regla" local.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Darsena+Milano" class="maps-btn">📍 Zona Navigli</a>
+    </div>
+
+    <div class="stop metro">
+      <span class="transport-badge badge-metro">🚇 Metro M2</span>
+      <div class="stop-name">Navigli → Castello Sforzesco</div>
+      <div class="stop-detail">Porta Genova → Cadorna (3 paradas, línea verde)</div>
+      <div class="stop-note">+ 5 min a pie al castillo • Ir antes de las 11:00 por el calor</div>
+      <div class="curiosity">El Castello Sforzesco fue destruido en 1943 por los bombardeos y reconstruido piedra a piedra. Sus patios son gratis y tienen sombra.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Castello+Sforzesco+Milano" class="maps-btn">📍 Castello Sforzesco</a>
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Castello → Parco Sempione → Arco della Pace</div>
+      <div class="stop-detail">Paseo directo por el parque</div>
+      <div class="stop-note">~15 min • Hacer ANTES de las 11:00 (calor)</div>
+      <div class="curiosity">El Arco della Pace (1807) fue inaugurado por Napoleón como Arco de la Paz, pero cuando volvió a guerra se dejó sin terminar hasta 1838.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Parco+Sempione+Milano" class="maps-btn">📍 Parco Sempione</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Arco+della+Pace+Milano" class="maps-btn" style="margin-top:6px">📍 Arco della Pace</a>
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Arco → Brera (almuerzo)</div>
+      <div class="stop-detail">~12 min por Via Pontaccio</div>
+      <div class="curiosity">Brera es el barrio bohemio de Milán. Sus calles estrechas dan sombra natural, ideal para días de calor.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Via+Santa+Marta+11+20121+Milano" class="maps-btn">📍 Trattoria Milanese</a>
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Paseo Brera + Pinacoteca (opcional)</div>
+      <div class="stop-detail">Callejeando por el barrio</div>
+      <div class="curiosity">La Pinacoteca di Brera tiene aire acondicionado. Si el calor aprieta (34°C), es el refugio perfecto. Tiene el "Beso" de Hayez.</div>
+      <div class="alt-box"><strong>🌡️ Plan B calor:</strong> Si hace demasiado calor, entrad en la Pinacoteca di Brera (reservar online). Aire acondicionado + arte.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Brera+Milano" class="maps-btn">📍 Zona Brera</a>
+    </div>
+
+    <div class="stop metro">
+      <span class="transport-badge badge-metro">🚇 Metro M1/M3</span>
+      <div class="stop-name">Brera → Duomo</div>
+      <div class="stop-detail">Montenapoleone o Duomo • O a pie ~15 min</div>
+      <div class="stop-note">Refugio en interiores entre 12:00-17:00</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Duomo+Milano" class="maps-btn">📍 Duomo</a>
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Duomo → Galleria → Teatro alla Scala</div>
+      <div class="stop-detail">Todo seguido peatonal</div>
+      <div class="stop-note">~10 min total • Aire acondicionado en tiendas</div>
+      <div class="curiosity">La Galleria Vittorio Emanuele II (1867) fue el primer centro comercial del mundo. Gírate 3 veces sobre los genitales del toro de mosaico para buena suerte.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Galleria+Vittorio+Emanuele+Milano" class="maps-btn">📍 Galleria</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Teatro+alla+Scala+Milano" class="maps-btn" style="margin-top:6px">📍 Teatro alla Scala</a>
+    </div>
+
+    <div class="stop tram">
+      <span class="transport-badge badge-tram">🚋 Tranvía 3</span>
+      <div class="stop-name">Centro → Navigli (aperitivo y cena)</div>
+      <div class="stop-detail">Tranvía 3 desde Piazza Duomo/Cathedral → Porta Genova</div>
+      <div class="stop-note">~20 min • Más fresco que metro • Los canales dan frescura</div>
+      <div class="curiosity">El tranvía 3 es el más antiguo de Milán (1881). Su recorrido es una línea del tiempo de la ciudad.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Ripa+di+Porta+Ticinese+43+20143+Milano" class="maps-btn">📍 Mag Cafè</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Via+Carlo+Torre+22+20123+Milano" class="maps-btn" style="margin-top:6px">📍 Pizza e Mozzarella</a>
+    </div>
+
+    <a href="https://www.google.com/maps/dir/Via+Cicco+Simonetta,+19,+20123+Milano+MI,+Italia/Piazza+Castello,+20121+Milano+MI,+Italia/Piazza+Sempione,+20121+Milano+MI,+Italia/Via+Santa+Marta,+11,+20121+Milano+MI,+Italia/Via+Brera,+20121+Milano+MI,+Italia/Piazza+del+Duomo,+20122+Milano+MI,+Italia/Via+Filodrammatici,+2,+20121+Milano+MI,+Italia/Ripa+di+Porta+Ticinese,+43,+20143+Milano+MI,+Italia/Via+Carlo+Torre,+22,+20123+Milano+MI,+Italia" class="route-btn">▶ Ruta completa Día 2</a>
+  </div>
+</div>
+
+<!-- DÍA 3 -->
+<div class="day-card">
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-title">📚 Día 3: Librerías y Cementerio</div>
+    <div class="day-meta">
+      <span class="weather-badge hot">☀️ 36°C / 22°C</span>
+      <span class="temp">Vie 19 jun • Soleado</span>
+    </div>
+    <div class="toggle-icon">▼</div>
+  </div>
+  <div class="day-body">
+    <div class="weather-update">
+      <strong>🌡️ Previsión actualizada (16 jun)</strong>
+      Soleado, sin lluvia. Día MUY caluroso (36°C). Viento 11 km/h. Cementerio tiene sombra de cipreses. Librerías con aire acondicionado.
+    </div>
+    <div class="alert-box hot">
+      <strong>🔥 OLA DE CALOR (36°C)</strong>
+      El Cementerio Monumental tiene sombra de cipreses. Las librerías (interiores con aire) son refugio ideal. Hidratación constante.
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Desayuno en Navigli</div>
+      <div class="curiosity">Prueba el "maritozzo" (bollo con nata) o el "cappuccino macchiato" en un bar de barrio. Los milaneses desayunan de pie en la barra.</div>
+    </div>
+
+    <div class="stop metro">
+      <span class="transport-badge badge-metro">🚇 Metro M2+M5</span>
+      <div class="stop-name">Navigli → Cementerio Monumental</div>
+      <div class="stop-detail">M2 Porta Genova → Garibaldi, cambio a M5 (lila) → Monumentale</div>
+      <div class="stop-note">~20 min • Billete único €2,20 (90 min)</div>
+      <div class="curiosity">El Cimitero Monumentale es un museo al aire libre. Artistas como Arturo Martini y Medardo Rosso esculpieron tumbas aquí. Es gratis y tiene sombra de cipreses.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Cimitero+Monumentale+Milano" class="maps-btn">📍 Cementerio Monumental</a>
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Cementerio → Fondazione Feltrinelli</div>
+      <div class="stop-detail">~8 min</div>
+      <div class="curiosity">La Fondazione Feltrinelli (Herzog & de Meuron, 2017) es un edificio de vidrio verde que parece flotar. Biblioteca pública con vistas.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Fondazione+Feltrinelli+Milano" class="maps-btn">📍 Fondazione Feltrinelli</a>
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Almuerzo en Isola</div>
+      <div class="curiosity">Isola era el barrio obrero de Milán. Hoy es el más "hipster", con murales y bares de cerveza artesanal.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Via+Antonio+Pollaiuolo+3+20154+Milano" class="maps-btn">📍 Biga</a>
+    </div>
+
+    <div class="stop metro">
+      <span class="transport-badge badge-metro">🚇 Metro M5+M3</span>
+      <div class="stop-name">Isola → Zona librerías (Porta Romana/Bocconi)</div>
+      <div class="stop-detail">M5 Isola → Zara, cambio M3 → Porta Romana</div>
+      <div class="stop-note">~25 min</div>
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Librerías del barrio</div>
+      <div class="stop-detail">Libreria Populare + Open Wolf</div>
+      <div class="curiosity">La Libreria Populare es una cooperativa sin ánimo de lucro. Open Wolf es especializada en cómics y novela gráfica italiana.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Viale+Bligny+56+20136+Milano" class="maps-btn">📍 Libreria Populare</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Via+Volturno+7+20124+Milano" class="maps-btn" style="margin-top:6px">📍 Open Wolf</a>
+    </div>
+
+    <div class="stop metro">
+      <span class="transport-badge badge-metro">🚇 Metro M3</span>
+      <div class="stop-name">Vuelta a Navigli</div>
+      <div class="stop-detail">Cualquier estación M3 → Porta Genova</div>
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Aperitivo y cena en Navigli</div>
+      <div class="curiosity">El aperitivo milanés nació en el Caffè Camparino (1867). En Navigli se sirve con bufé libre por €10-12. La regla: un solo drink = toda la comida que quieras.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Ripa+di+Porta+Ticinese+9+20143+Milano" class="maps-btn">📍 Spritz</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Via+Vigevano+1+20144+Milano" class="maps-btn" style="margin-top:6px">📍 Spontini</a>
+    </div>
+
+    <a href="https://www.google.com/maps/dir/Via+Cicco+Simonetta,+19,+20123+Milano+MI,+Italia/Piazza+Acquario,+20154+Milano+MI,+Italia/Viale+Pasubio,+5,+20154+Milano+MI,+Italia/Via+Antonio+Pollaiuolo,+3,+20154+Milano+MI,+Italia/Viale+Bligny,+56,+20136+Milano+MI,+Italia/Via+Volturno,+7,+20124+Milano+MI,+Italia/Ripa+di+Porta+Ticinese,+9,+20143+Milano+MI,+Italia/Via+Vigevano,+1,+20144+Milano+MI,+Italia" class="route-btn">▶ Ruta completa Día 3</a>
+  </div>
+</div>
+
+<!-- DÍA 4 -->
+<div class="day-card">
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-title">🏞️ Día 4: Lago di Como</div>
+    <div class="day-meta">
+      <span class="weather-badge hot">☀️ 36°C / 23°C</span>
+      <span class="temp">Sáb 20 jun • Soleado</span>
+    </div>
+    <div class="toggle-icon">▼</div>
+  </div>
+  <div class="day-body">
+    <div class="weather-update">
+      <strong>🌡️ Previsión actualizada (16 jun)</strong>
+      Soleado, sin lluvia. Día MUY caluroso (36°C). Viento 11 km/h. El lago da algo de frescura. Lleva agua y protector.
+    </div>
+    <div class="alert-box hot">
+      <strong>🔥 CALOR EXTREMO EN COMO (36°C)</strong>
+      <b>La lluvia ha desaparecido de la previsión.</b> El lago da algo de frescura, pero el sol es intenso. Refugio en interiores (Duomo, Villa Olmo) a mediodía.
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Apartamento → Porta Garibaldi</div>
+      <div class="stop-detail">~15 min por los Navigli, o M2 Porta Genova → Garibaldi (1 parada)</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Stazione+Porta+Garibaldi+Milano" class="maps-btn">📍 Porta Garibaldi</a>
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Bosco Verticale (parada rápida)</div>
+      <div class="stop-detail">Torres residenciales con 900 árboles en fachada • Zona Porta Nuova</div>
+      <div class="stop-note">~15 min de foto • Está justo al lado de la estación</div>
+      <div class="curiosity">El Bosco Verticale (Stefano Boeri, 2014) tiene 900 árboles, 5.000 arbustos y 11.000 plantas. Es el símbolo de la Milán sostenible. Dos torres: 110m y 76m.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Bosco+Verticale+Milano" class="maps-btn">📍 Bosco Verticale</a>
+    </div>
+
+    <div class="stop train">
+      <span class="transport-badge badge-train">🚊 Trenord</span>
+      <div class="stop-name">Milán → Como San Giovanni</div>
+      <div class="stop-detail">Tren regional desde Porta Garibaldi</div>
+      <div class="stop-note">~40-60 min • ~€5-10 • Comprar en app Trenord o máquinas</div>
+      <div class="curiosity">La línea Milán-Como se inauguró en 1874. El tren recorre la "Brianza", la zona de villas y fábricas históricas.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Stazione+Como+San+Giovanni" class="maps-btn">📍 Como San Giovanni</a>
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Como → Villa Olmo</div>
+      <div class="stop-detail">~20 min paseando por el lago, o bus urbano</div>
+      <div class="curiosity">Villa Olmo (1797) fue residencia de verano de la familia Odescalchi. Sus jardines neoclásicos son gratis. El interior alberga exposiciones (refugio del calor).</div>
+      <div class="alt-box"><strong>🌡️ Plan B calor:</strong> Si aprieta el sol (36°C), entrad en la villa (exposiciones interiores con aire) o en el Duomo de Como.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Villa+Olmo+Como" class="maps-btn">📍 Villa Olmo</a>
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Villa Olmo → Centro histórico Como</div>
+      <div class="stop-detail">~15 min por el paseo del lago</div>
+      <div class="curiosity">El Duomo de Como (1396) es el último gótico construido en Italia. Su fachada es de mármol de Musso y sus puertas de bronce del siglo XX.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Duomo+Como" class="maps-btn">📍 Duomo Como</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Piazza+Cavour+Como" class="maps-btn" style="margin-top:6px">📍 Piazza Cavour</a>
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Lungolago (paseo del lago)</div>
+      <div class="stop-detail">Paseo peatonal junto al agua</div>
+      <div class="stop-note">El agua del lago da frescura, pero el sol es intenso a mediodía</div>
+      <div class="curiosity">El Lungolago fue diseñado por Giuseppe Terragni (racionalismo italiano). El agua del lago es alpina, fría incluso en verano.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Lungolago+Como" class="maps-btn">📍 Lungolago</a>
+    </div>
+
+    <div class="stop train">
+      <span class="transport-badge badge-train">🚊 Trenord</span>
+      <div class="stop-name">Vuelta a Milán</div>
+      <div class="stop-detail">Como San Giovanni → Porta Garibaldi</div>
+      <div class="stop-note">Últimos trenes ~21:00-22:00 • Consultar app Trenord</div>
+    </div>
+
+    <a href="https://www.google.com/maps/dir/Piazza+Freud,+1,+20124+Milano+MI,+Italia/Bosco+Verticale,+Via+Gaetano+de+Castillia,+20124+Milano+MI,+Italia/Piazza+Medaglie+Olimpiche,+22100+Como+CO,+Italia/Via+per+Cernobbio,+2,+22100+Como+CO,+Italia/Piazza+del+Duomo,+22100+Como+CO,+Italia/Piazza+Cavour,+22100+Como+CO,+Italia/Lungolago+Mafalda+di+Savoia,+22100+Como+CO,+Italia" class="route-btn">▶ Ruta completa Día 4</a>
+  </div>
+</div>
+
+<!-- DÍA 5 -->
+<div class="day-card">
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-title">🌅 Día 5: Domingo en Milán</div>
+    <div class="day-meta">
+      <span class="weather-badge hot">☀️ 36°C / 23°C</span>
+      <span class="temp">Dom 21 jun • Soleado</span>
+    </div>
+    <div class="toggle-icon">▼</div>
+  </div>
+  <div class="day-body">
+    <div class="weather-update">
+      <strong>🌡️ Previsión actualizada (16 jun)</strong>
+      Soleado, sin lluvia. Día MUY caluroso (36°C). Viento 11 km/h. Mercadillo solo por la mañana. Parco Sempione con sombra.
+    </div>
+    <div class="alert-box hot">
+      <strong>🔥 CALOR INTENSO (36°C)</strong>
+      El mercadillo de la Darsena es solo por la mañana. A 36°C, el Parco Sempione se puede hacer a la sombra. Los interiores (Galleria, librerías) tienen aire.
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Desayuno largo en Navigli</div>
+      <div class="curiosity">Domingo en Milán = desayuno largo. Muchos locales abren a las 10:00. Aprovechad para dormir.</div>
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Mercadillo Darsena/Navigli</div>
+      <div class="stop-detail">~5-10 min desde el apartamento • Solo por la MAÑANA</div>
+      <div class="curiosity">El mercadillo de la Darsena es de antigüedades, vinilos y ropa vintage. Es el más auténtico de Milán, no turístico. Llegad antes de las 12:00.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Darsena+Milano" class="maps-btn">📍 Darsena</a>
+    </div>
+
+    <div class="stop tram">
+      <span class="transport-badge badge-tram">🚋 Tranvía 3</span>
+      <div class="stop-name">Navigli → Duomo (con parada)</div>
+      <div class="stop-detail">Tranvía 3 desde Darsena → Piazza Duomo</div>
+      <div class="stop-note">~25 min • Muy local y pintoresco</div>
+      <div class="curiosity">El tranvía 3 atraviesa la Milán histórica: de los canales al Duomo pasando por la Columna de San Lorenzo (ruinas romanas).</div>
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Columna di San Lorenzo (parada rápida)</div>
+      <div class="stop-detail">16 columnas romanas del siglo II d.C. + Basílica</div>
+      <div class="stop-note">~10 min • Gratis • Icono local</div>
+      <div class="curiosity">Las 16 columnas romanas son lo que queda del templo de Hércules. Los milaneses hacen aperitivo sentados en los escalones. Es el corazón alternativo de la ciudad.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Colonne+di+San+Lorenzo+Milano" class="maps-btn">📍 Columna di San Lorenzo</a>
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Galleria y librerías</div>
+      <div class="curiosity">Las librerías Bocca y Rizzoli en la Galleria son históricas. Bocca existe desde 1775, antes de la unificación de Italia.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Galleria+Vittorio+Emanuele+Milano" class="maps-btn">📍 Galleria Vittorio Emanuele II</a>
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Almuerzo</div>
+      <div class="stop-detail">~5 min desde la Galleria</div>
+      <div class="curiosity">Luini (1888) inventó el panzerotto milanés: masa de pizza frita rellena de tomate y mozzarella. Se come con las manos, de pie.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Via+Santa+Radegonda+16+20121+Milano" class="maps-btn">📍 Luini (panzerotti)</a>
+    </div>
+
+    <div class="stop metro">
+      <span class="transport-badge badge-metro">🚇 Metro M1</span>
+      <div class="stop-name">Centro → Parco Sempione (siesta)</div>
+      <div class="stop-detail">Duomo → Cadorna + 5 min a pie</div>
+      <div class="stop-note">Sombras de plátanos y castaños de indias</div>
+      <div class="curiosity">El Castello Sforzesco tiene sombra gratuita en sus patios. El Parco Sempione fue diseñado como jardín inglés en 1893.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Parco+Sempione+Milano" class="maps-btn">📍 Parco Sempione</a>
+    </div>
+
+    <div class="stop metro">
+      <span class="transport-badge badge-metro">🚇 Metro M2</span>
+      <div class="stop-name">Vuelta a Navigli</div>
+      <div class="stop-detail">Cadorna → Porta Genova</div>
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Aperitivo y cena despedida</div>
+      <div class="curiosity">"Quei due..." es un restaurante íntimo de 8 mesas en una callejuela de Navigli. Reservar es esencial. Cocina lombarda de abuela.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Ripa+di+Porta+Ticinese+43+20143+Milano" class="maps-btn">📍 Mag Cafè</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Via+Pietro+Custodi+14+20123+Milano" class="maps-btn" style="margin-top:6px">📍 Quei due...</a>
+    </div>
+
+    <a href="https://www.google.com/maps/dir/Via+Cicco+Simonetta,+19,+20123+Milano+MI,+Italia/Darsena,+20123+Milano+MI,+Italia/Colonne+di+San+Lorenzo,+20123+Milano+MI,+Italia/Piazza+del+Duomo,+20123+Milano+MI,+Italia/Via+Santa+Radegonda,+16,+20121+Milano+MI,+Italia/Piazza+Sempione,+20121+Milano+MI,+Italia/Ripa+di+Porta+Ticinese,+43,+20143+Milano+MI,+Italia/Via+Pietro+Custodi,+14,+20123+Milano+MI,+Italia" class="route-btn">▶ Ruta completa Día 5</a>
+  </div>
+</div>
+
+<!-- DÍA 6 -->
+<div class="day-card">
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-title">🏰 Día 6: Traslado a Bérgamo</div>
+    <div class="day-meta">
+      <span class="weather-badge hot">☀️ 34°C / 22°C</span>
+      <span class="temp">Lun 22 jun • Soleado</span>
+    </div>
+    <div class="toggle-icon">▼</div>
+  </div>
+  <div class="day-body">
+    <div class="weather-update">
+      <strong>🌡️ Previsión actualizada (16 jun)</strong>
+      Soleado, sin lluvia. Calor intenso (34°C). Viento 11-12 km/h. Città Alta empedrada y empinada. Hacer exteriores por mañana y tarde-noche.
+    </div>
+    <div class="alert-box hot">
+      <strong>🔥 CALOR INTENSO EN BÉRGAMO (34°C)</strong>
+      <b>Plan modificado:</b> Città Alta es empedrada y empinada. Hacer exteriores (Murallas, Piazza Vecchia) por la MAÑANA y TARDE-NOCHE. Interiores (Biblioteca, Cappella, Duomo) entre 13:00-17:00.
+    </div>
+
+    <div class="stop train">
+      <span class="transport-badge badge-train">🚊 Trenord</span>
+      <div class="stop-name">Milán → Bérgamo</div>
+      <div class="stop-detail">Desde Milano Centrale (NO Porta Garibaldi para este trayecto)</div>
+      <div class="stop-note">~50 min • ~€5-7 • App Trenord</div>
+      <div class="curiosity">El tren a Bérgamo cruza la llanura padana. Bérgamo fue la "Città dei Mille" porque de aquí partieron 180 voluntarios con Garibaldi en 1860.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Stazione+Centrale+Milano" class="maps-btn">📍 Milano Centrale</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Stazione+Bergamo" class="maps-btn" style="margin-top:6px">📍 Stazione Bergamo</a>
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Estación → Apartamento</div>
+      <div class="stop-detail">~15-20 min, o bus ATB línea 1</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Via+Antonio+Vivaldi+23+24125+Bergamo" class="maps-btn">📍 Apartamento Bérgamo</a>
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Città Bassa — Librería y almuerzo</div>
+      <div class="curiosity">La Città Bassa (Bérgamo baja) es del siglo XIX, con avenidas arboladas. La Libreria Arnoldi lleva abierta desde 1946.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Piazza+Matteotti+22+24129+Bergamo" class="maps-btn">📍 Libreria Arnoldi</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Via+S.+Bernardino+15+24122+Bergamo" class="maps-btn" style="margin-top:6px">📍 Casa Ernesto</a>
+    </div>
+
+    <div class="stop tram">
+      <span class="transport-badge badge-tram">🚋 Funicular</span>
+      <div class="stop-name">Città Bassa → Città Alta</div>
+      <div class="stop-detail">Viale Vittorio Emanuele II</div>
+      <div class="stop-note">~5 min • ~€1,50 • Máquina o billete ATB</div>
+      <div class="curiosity">El funicular de Bérgamo (1887) es el más empinado de Italia (52% de pendiente). Subir a pie en verano con 34°C es suicida.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Funicular+Bergamo+Citta+Alta" class="maps-btn">📍 Funicular</a>
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Città Alta MAÑANA (antes de 12:00)</div>
+      <div class="stop-detail">Piazza Vecchia + Cappella Colleoni</div>
+      <div class="stop-note">Empedrado y empinado • Hacer antes del calor</div>
+      <div class="curiosity">Piazza Vecchia es la "salón de Europa". La Cappella Colleoni (1476) tiene fachada de mármol polícromo y el sarcófago de Bartolomeo Colleoni, condotiero.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Piazza+Vecchia+Bergamo" class="maps-btn">📍 Piazza Vecchia</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Cappella+Colleoni+Bergamo" class="maps-btn" style="margin-top:6px">📍 Cappella Colleoni</a>
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">MEDIODÍA: Interiores con aire (13:00-17:00)</div>
+      <div class="stop-detail">Biblioteca Angelo Mai + Duomo + refrescos</div>
+      <div class="stop-note">Refugio del calor extremo</div>
+      <div class="curiosity">La Biblioteca Angelo Mai está en el Palazzo Nuovo (1600). Tiene 700.000 volúmenes y manuscritos del siglo X. Entrada libre.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Biblioteca+Angelo+Mai+Bergamo" class="maps-btn">📍 Biblioteca Angelo Mai</a>
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">TARDE-NOCHE: Murallas y exteriores</div>
+      <div class="stop-detail">Murallas Venecianas + Torre Civica</div>
+      <div class="stop-note">Después de las 18:00, el calor baja</div>
+      <div class="curiosity">Las Murallas Venecianas (1561) tienen 6 km de recorrido. Fueron declaradas Patrimonio UNESCO en 2017. A la puesta de sol son mágicas.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Mura+Veneziane+Bergamo" class="maps-btn">📍 Murallas Venecianas</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Torre+Civica+Bergamo" class="maps-btn" style="margin-top:6px">📍 Torre Civica</a>
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Cena en Città Alta</div>
+      <div class="curiosity">Da Mimmo hace los casoncelli alla bergamasca (ravioli en forma de caramelo) con mantequilla, salvia y tocino. Plato nativo de Bérgamo.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Piazza+Vecchia+13+24129+Bergamo" class="maps-btn">📍 Bar Flora</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Via+Colleoni+17+24129+Bergamo" class="maps-btn" style="margin-top:6px">📍 Da Mimmo</a>
+    </div>
+
+    <div class="stop tram">
+      <span class="transport-badge badge-tram">🚋 Funicular</span>
+      <div class="stop-name">Vuelta al apartamento</div>
+      <div class="stop-note">Cierra ~23:30 • No hay prisa</div>
+    </div>
+
+    <a href="https://www.google.com/maps/dir/Piazza+Duca+d'Aosta,+1,+20124+Milano+MI,+Italia/Piazza+Guglielmo+Marconi,+24122+Bergamo+BG,+Italia/Via+Antonio+Vivaldi,+23,+24125+Bergamo+BG,+Italia/Piazza+Matteotti,+22,+24129+Bergamo+BG,+Italia/Via+S.+Bernardino,+15,+24122+Bergamo+BG,+Italia/Viale+Vittorio+Emanuele+II,+24122+Bergamo+BG,+Italia/Piazza+Vecchia,+24129+Bergamo+BG,+Italia/Piazza+del+Duomo,+24129+Bergamo+BG,+Italia/Piazza+Vecchia,+15,+24129+Bergamo+BG,+Italia/Via+delle+Mura,+24129+Bergamo+BG,+Italia/Piazza+Vecchia,+13,+24129+Bergamo+BG,+Italia/Via+Colleoni,+17,+24129+Bergamo+BG,+Italia" class="route-btn">▶ Ruta completa Día 6</a>
+  </div>
+</div>
+
+<!-- DÍA 7 -->
+<div class="day-card">
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-title">✈️ Día 7: Vuelta a casa</div>
+    <div class="day-meta">
+      <span class="weather-badge hot">☀️ 34°C / 22°C</span>
+      <span class="temp">Mar 23 jun • Soleado</span>
+    </div>
+    <div class="toggle-icon">▼</div>
+  </div>
+  <div class="day-body">
+    <div class="weather-update">
+      <strong>🌡️ Previsión actualizada (16 jun)</strong>
+      Soleado, sin lluvia. Calor intenso (34°C). Viento 11 km/h. Bus ATB cada 20-30 min. Calculad margen para el vuelo.
+    </div>
+    <div class="alert-box hot">
+      <strong>✈️ Día de vuelta con calor</strong>
+      El bus ATB a Orio al Serio pasa cada 20-30 min. Calculad margen. A 34°C, hidratación antes del vuelo.
+    </div>
+
+    <div class="stop walk">
+      <span class="transport-badge badge-walk">🚶‍♂️ A pie</span>
+      <div class="stop-name">Apartamento → Parada bus</div>
+      <div class="stop-detail">Hasta Piazza Guglielmo Marconi (estación de trenes)</div>
+      <div class="curiosity">Bérgamo baja es llana. A 10 min de la estación está la parada del bus al aeropuerto.</div>
+    </div>
+
+    <div class="stop bus">
+      <span class="transport-badge badge-bus">🚌 ATB Línea 1</span>
+      <div class="stop-name">Bérgamo → Aeropuerto Orio al Serio</div>
+      <div class="stop-detail">Desde estación de trenes / Piazza Guglielmo Marconi</div>
+      <div class="stop-note">~15-20 min • ~€2,50 • Cada 20-30 min • App ATB Mobile</div>
+      <div class="curiosity">Orio al Serio es el aeropuerto de las low-cost (Ryanair). El bus ATB es el más fiable. No coger taxi salvo urgencia (~€25-30).</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Orio+al+Serio+Airport+Bergamo" class="maps-btn">📍 Aeropuerto Orio al Serio</a>
+    </div>
+
+    <a href="https://www.google.com/maps/dir/Via+Antonio+Vivaldi,+23,+24125+Bergamo+BG,+Italia/Piazza+Guglielmo+Marconi,+24122+Bergamo+BG,+Italia/Via+Aeroporto,+13,+24050+Orio+al+Serio+BG,+Italia" class="route-btn">▶ Ruta completa Día 7</a>
+  </div>
+</div>
+
+</div>
+
+<!-- ==================== FAVORITOS ==================== -->
+<div id="favoritos" class="section">
+<h2 class="section-title">⭐ Guardar como Favoritos</h2>
+
+<div class="saved-card">
+  <div class="saved-info"><h3>🏠 Apartamento Milán</h3><p>Via Cicco Simonetta, 19</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+Cicco+Simonetta+19+20123+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🏠 Apartamento Bérgamo</h3><p>Via Antonio Vivaldi, 23</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+Antonio+Vivaldi+23+24125+Bergamo" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>✈️ Malpensa (llegada)</h3><p>21010 Ferno VA</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Malpensa+Airport+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>✈️ Orio al Serio (salida)</h3><p>24050 Orio al Serio BG</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Orio+al+Serio+Airport+Bergamo" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🚉 Centrale Milán</h3><p>Piazza Duca d'Aosta, 1</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Stazione+Centrale+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🚉 Porta Garibaldi</h3><p>Piazza Freud, 1</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Stazione+Porta+Garibaldi+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🚉 Estación Bérgamo</h3><p>Piazza Guglielmo Marconi</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Stazione+Bergamo" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>⛪ Duomo Milán</h3><p>Piazza del Duomo</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Duomo+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🏛️ Galleria V. Emanuele II</h3><p>Piazza del Duomo</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Galleria+Vittorio+Emanuele+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🏰 Castello Sforzesco</h3><p>Piazza Castello</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Castello+Sforzesco+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🌳 Parco Sempione</h3><p>Piazza Sempione</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Parco+Sempione+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>⚰️ Cementerio Monumental</h3><p>Piazza Acquario</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Cimitero+Monumentale+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>📚 Fondazione Feltrinelli</h3><p>Viale Pasubio, 5</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Fondazione+Feltrinelli+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🌊 Navigli / Darsena</h3><p>Darsena</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Darsena+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🎨 Brera</h3><p>Via Brera</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Brera+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🎭 Teatro alla Scala</h3><p>Via Filodrammatici, 2</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Teatro+alla+Scala+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🌿 Bosco Verticale</h3><p>Via Gaetano de Castillia, Porta Nuova</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Bosco+Verticale+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🏛️ Columna di San Lorenzo</h3><p>Corso di Porta Ticinese</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Colonne+di+San+Lorenzo+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🚊 Como San Giovanni</h3><p>Piazza Medaglie Olimpiche</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Stazione+Como+San+Giovanni" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🏡 Villa Olmo</h3><p>Via per Cernobbio, 2</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Villa+Olmo+Como" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>⛪ Duomo Como</h3><p>Piazza del Duomo</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Duomo+Como" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🏛️ Piazza Vecchia Bérgamo</h3><p>Città Alta</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Piazza+Vecchia+Bergamo" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>⛪ Cappella Colleoni</h3><p>Piazza del Duomo, Bérgamo</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Cappella+Colleoni+Bergamo" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>📚 Biblioteca Angelo Mai</h3><p>Piazza Vecchia, 15</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Biblioteca+Angelo+Mai+Bergamo" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🗼 Torre Civica (Campanone)</h3><p>Piazza del Duomo</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Torre+Civica+Bergamo" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🚋 Funicular Bérgamo</h3><p>Viale Vittorio Emanuele II</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Funicular+Bergamo+Citta+Alta" class="saved-btn">📍 Maps</a>
+</div>
+</div>
+
+<!-- ==================== RESTAURANTES ==================== -->
+<div id="restaurantes" class="section">
+<h2 class="section-title">🍽️ Restaurantes (Guardar "Quiero ir")</h2>
+
+<div class="saved-card">
+  <div class="saved-info"><h3>🍸 Mag Cafè (aperitivo)</h3><p>Ripa di Porta Ticinese, 43</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Ripa+di+Porta+Ticinese+43+20143+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍸 Spritz (aperitivo)</h3><p>Ripa di Porta Ticinese, 9</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Ripa+di+Porta+Ticinese+9+20143+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍕 Pizza e Mozzarella</h3><p>Via Carlo Torre, 22</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+Carlo+Torre+22+20123+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍕 Spontini (pizza al taglio)</h3><p>Via Vigevano, 1</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+Vigevano+1+20144+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍕 Pizzium (almuerzo)</h3><p>Via Vigevano, 33</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+Vigevano+33+20144+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍝 El Brellin (cena lombarda)</h3><p>Vicolo Privato Lavandai</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Vicolo+Privato+Lavandai+20144+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍚 Officina del Riso (risottos)</h3><p>Via Alzaia Naviglio Grande, 62</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+Alzaia+Naviglio+Grande+62+20144+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍝 Quei due... (cena íntima)</h3><p>Via Pietro Custodi, 14</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+Pietro+Custodi+14+20123+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍕 Otto Pizza (cena rápida)</h3><p>Corso S. Gottardo, 28</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Corso+S.+Gottardo+28+20123+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍕 Napoli 1820 Pizzeria</h3><p>Alzaia Naviglio Grande, 62</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Alzaia+Naviglio+Grande+62+20144+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍕 Fabbrica Pizzeria</h3><p>Alzaia Naviglio Grande, 70</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Alzaia+Naviglio+Grande+70+20144+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🥐 Sisu (desayuno/brunch)</h3><p>Via Gaudenzio Ferrari, 1</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+Gaudenzio+Ferrari+1+20123+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🥐 Bgood (brunch)</h3><p>Via Antonio Tantardini, 8</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+Antonio+Tantardini+8+20123+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍝 Trattoria Milanese</h3><p>Via Santa Marta, 11</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+Santa+Marta+11+20121+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍸 N'Ombra de Vin (aperitivo)</h3><p>Via San Marco, 2</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+San+Marco+2+20121+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍸 Fioraio Bianchi (aperitivo)</h3><p>Via Fiori Chiari</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+Fiori+Chiari+20121+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>☕ Caffè Cova (café histórico)</h3><p>Via Monte Napoleone, 8</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+Monte+Napoleone+8+20121+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍕 Biga (almuerzo barato)</h3><p>Via Antonio Pollaiuolo, 3</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+Antonio+Pollaiuolo+3+20154+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍕 Berberè (pizza masa madre)</h3><p>Via Sebenico, 21</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+Sebenico+21+20124+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍸 The Botanical Club (aperitivo)</h3><p>Via Pastrengo, 11</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+Pastrengo+11+20154+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍸 Frida (aperitivo)</h3><p>Via Antonio Pollaiuolo, 3</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+Antonio+Pollaiuolo+3+20154+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍸 Camparino in Galleria</h3><p>Galleria Vittorio Emanuele II</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Camparino+in+Galleria+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🥟 Luini (panzerotti)</h3><p>Via Santa Radegonda, 16</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+Santa+Radegonda+16+20121+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍽️ Savini (cena elegante)</h3><p>Galleria Vittorio Emanuele II</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Savini+Milano" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍽️ Centro histórico Como</h3><p>Piazza del Duomo</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Piazza+del+Duomo+Como" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍝 Casa Ernesto</h3><p>Via S. Bernardino, 15, Bérgamo</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+S.+Bernardino+15+24122+Bergamo" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍝 Il Coccio</h3><p>Via Sant'Alessandro, 54, Bérgamo</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+Sant'Alessandro+54+24122+Bergamo" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍝 Antica Trattoria dei tre Gobbi</h3><p>Via Broseta, 20, Bérgamo</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+Broseta+20+24122+Bergamo" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍝 Ol Giopi e la Margi</h3><p>Via Borgo Palazzo, 27, Bérgamo</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+Borgo+Palazzo+27+24122+Bergamo" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>☕ Bobino Bar</h3><p>Piazza della Libertà, 9, Bérgamo</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Piazza+della+Libertà+9+24122+Bergamo" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍝 Da Mimmo (casoncelli)</h3><p>Via Colleoni, 17, Bérgamo</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+Colleoni+17+24129+Bergamo" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍕 Il Sole (pizza)</h3><p>Via Colleoni, 1, Bérgamo</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+Colleoni+1+24129+Bergamo" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍕 Da Franco (pizza)</h3><p>Via Colleoni, 8, Bérgamo</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+Colleoni+8+24129+Bergamo" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍸 Bar Flora</h3><p>Piazza Vecchia, 13, Bérgamo</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Piazza+Vecchia+13+24129+Bergamo" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍺 Birreria di Città Alta</h3><p>Via Gombito, 1, Bérgamo</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+Gombito+1+24129+Bergamo" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍸 Il Circolino</h3><p>Via della Lantana, Bérgamo</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+della+Lantana+24129+Bergamo" class="saved-btn">📍 Maps</a>
+</div>
+<div class="saved-card">
+  <div class="saved-info"><h3>🍽️ La Bruschetta</h3><p>Via Guglielmo D'Alzano, 1, Bérgamo</p></div>
+  <a href="https://www.google.com/maps/search/?api=1&query=Via+Guglielmo+D'Alzano+1+24122+Bergamo" class="saved-btn">📍 Maps</a>
+</div>
+</div>
+
+<!-- ==================== CHECKLIST ==================== -->
+<div id="checklist" class="section">
+<h2 class="section-title">✅ Lista de comprobación</h2>
+<div class="checklist">
+  <h3>📲 Antes de salir</h3>
+  <label class="check-item"><input type="checkbox"> Descargar mapas offline (Milán, Bérgamo, Como)</label>
+  <label class="check-item"><input type="checkbox"> Instalar app Trenord</label>
+  <label class="check-item"><input type="checkbox"> Instalar app ATM Milano</label>
+  <label class="check-item"><input type="checkbox"> Instalar app ATB Mobile</label>
+  <label class="check-item"><input type="checkbox"> Activar roaming o comprar SIM italiana</label>
+  <label class="check-item"><input type="checkbox"> Cargar batería externa</label>
+  <label class="check-item"><input type="checkbox"> Guardar esta web en favoritos del móvil</label>
+</div>
+<div class="checklist">
+  <h3>🎒 En la mochila (OLA DE CALOR)</h3>
+  <label class="check-item"><input type="checkbox"> Protector solar FPS 50 (esencial, 34-36°C)</label>
+  <label class="check-item"><input type="checkbox"> Gorra o sombrero (imprescindible)</label>
+  <label class="check-item"><input type="checkbox"> Botella de agua reutilizable (rellenar en fuentes)</label>
+  <label class="check-item"><input type="checkbox"> Calzado cómodo (empedrado en Bérgamo)</label>
+  <label class="check-item"><input type="checkbox"> Gafas de sol</label>
+  <label class="check-item"><input type="checkbox"> Ventilador de mano o pañuelo húmedo</label>
+</div>
+<div class="checklist">
+  <h3>📍 Guardar en Maps</h3>
+  <label class="check-item"><input type="checkbox"> Alojamientos como Favoritos</label>
+  <label class="check-item"><input type="checkbox"> Aeropuertos como Favoritos</label>
+  <label class="check-item"><input type="checkbox"> Estaciones de tren como Favoritos</label>
+  <label class="check-item"><input type="checkbox"> Restaurantes como "Quiero ir"</label>
+</div>
+</div>
+
+<!-- ==================== APPS ==================== -->
+<div id="apps" class="section">
+<h2 class="section-title">📱 Apps imprescindibles</h2>
+<div class="apps-box">
+  <div class="app-item">
+    <span class="app-name">🚊 Trenord</span>
+    <span class="app-need">Trenes Milán-Como-Bérgamo</span>
+  </div>
+  <div class="app-item">
+    <span class="app-name">🚇 ATM Milano</span>
+    <span class="app-need">Metro, bus, tranvía</span>
+  </div>
+  <div class="app-item">
+    <span class="app-name">🚌 ATB Mobile</span>
+    <span class="app-need">Bus y funicular Bérgamo</span>
+  </div>
+  <div class="app-item">
+    <span class="app-name">🗺️ Google Maps</span>
+    <span class="app-need">Rutas a pie</span>
+  </div>
+  <div class="app-item">
+    <span class="app-name">🌤️ AccuWeather</span>
+    <span class="app-need">Alertas de calor</span>
+  </div>
+</div>
+
+<div class="tip-box">
+  <h4>💡 Consejos de transporte</h4>
+  <p>• <b>Metro Milán:</b> Billetes de 90 min (€2,20) permiten cambios. Carnet de 10 = €19,50.</p>
+  <p>• <b>Trenes Trenord:</b> Validad el billete en máquinas amarillas del andén antes de subir.</p>
+  <p>• <b>Tranvía 3:</b> Es la línea más antigua y pintoresca. Pasa por la Columna de San Lorenzo.</p>
+  <p>• <b>Funicular Bérgamo:</b> Cierra ~23:30. No hay prisa para cenar en Città Alta.</p>
+  <p>• <b>Bus ATB:</b> Línea 1 a Orio al Serio cada 20-30 min. Calculad margen para el vuelo.</p>
+</div>
+
+<div class="tip-box">
+  <h4>🌡️ Consejos para la OLA DE CALOR (34-36°C)</h4>
+  <p>• Hidratación constante: rellenad botellas en fuentes (hay muchas en Milán).</p>
+  <p>• Siesta italiana: entre 13:00-16:00, comer largo y descansar en interiores con aire.</p>
+  <p>• Los interiores (Pinacoteca, Duomo, Bibliotecas, Galleria) son vuestros refugios.</p>
+  <p>• El aperitivo en Navigli es más fresco gracias a los canales.</p>
+  <p>• En Bérgamo: subir en funicular (no a pie), exteriores solo mañana y tarde-noche.</p>
+</div>
+</div>
+
+</div>
+
+<div class="footer">
+  <p>💡 Toca cada día para expandir • Los botones azules abren Google Maps</p>
+  <p>Previsión actualizada: 16 junio 2026 • Soleado y caluroso toda la semana</p>
+  <p style="margin-top:8px; font-size:11px;">Viaje Milán & Bérgamo • 17-23 Junio 2026</p>
+</div>
+
+<script>
+function toggleDay(header) {
+  const body = header.nextElementSibling;
+  const isOpen = header.classList.contains('open');
+  document.querySelectorAll('.day-header').forEach(h => h.classList.remove('open'));
+  document.querySelectorAll('.day-body').forEach(b => b.classList.remove('open'));
+  if (!isOpen) {
+    header.classList.add('open');
+    body.classList.add('open');
+  }
+}
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+}
+document.querySelector('.day-header').click();
+</script>
+
+</body>
+</html>
